@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{- $label := .Title -}}
+{{- if eq .Data.Singular "tag" }}{{ $label = "标签" }}{{ else if eq .Data.Singular "category" }}{{ $label = "分类" }}{{ end -}}
+<div class="page-head wrap">
+  <span class="kicker">Index — {{ len .Pages }}</span>
+  <h1 class="page-title display">{{ $label }}<span class="accent">.</span></h1>
+  <p class="page-note">按{{ $label }}归档的全部内容。</p>
+</div>
+<div class="wrap taxonomy-grid">
+  {{ range .Pages }}
+  <a class="tax-card" href="{{ .RelPermalink }}">
+    <span class="tax-name">#{{ .Title }}</span>
+    <span class="tax-count mono">{{ len .Pages }} POST{{ if ne (len .Pages) 1 }}S{{ end }} <span aria-hidden="true">→</span></span>
+  </a>
+  {{ end }}
+</div>
+{{ end }}

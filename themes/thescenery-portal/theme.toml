@@ -1,0 +1,8 @@
+name = "TheScenery Portal"
+license = "MIT"
+description = "A personal portal theme: deep black, acid accents, big type. Built for TheScenery."
+author = "TheScenery"
+homepage = "https://home.thescenery.top"
+tags = ["personal", "portfolio", "blog", "dark"]
+features = ["blog", "portfolio", "responsive"]
+min_version = "0.156.0"

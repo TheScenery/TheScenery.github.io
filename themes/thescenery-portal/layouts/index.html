@@ -1,0 +1,277 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Type" "posts" -}}
+{{- $sorted := sort $posts "PublishDate" "desc" -}}
+{{- $latest := first 6 $sorted -}}
+{{- $postCount := len $posts -}}
+{{- $world := hugo.Data.agentic_world -}}
+{{- $agentic := .Site.Params.agenticWorld -}}
+{{- $github := .Site.Params.github -}}
+{{- $channels := slice
+  (dict "kind" "images" "label" "影像" "en" "IMAGES")
+  (dict "kind" "videos" "label" "动态" "en" "MOTION")
+  (dict "kind" "games" "label" "游乐" "en" "PLAYGROUND") -}}
+
+<section class="hero">
+  <div class="hero-aurora" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+  </div>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="hero-kicker">
+        <span class="dot"></span>
+        Personal portal · Est. {{ .Site.Params.since }}
+      </span>
+
+      <h1 class="hero-title">
+        <span class="row">The scenery</span>
+        <span class="row"><span class="outline">I build</span><span class="accent">.</span></span>
+      </h1>
+
+      <p class="hero-lede">
+        我是 <strong>TheScenery</strong>。白天写前端，晚上和模型一起造东西。
+        这里是我所有世界的入口——<strong>文字、影像、动态，还有可以直接上手玩的小游戏</strong>。
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-acid" href="{{ $agentic }}" target="_blank" rel="noopener noreferrer">
+          进入 AGENTIC WORLD <span aria-hidden="true">↗</span>
+        </a>
+        <a class="btn btn-ghost" href="#writing">读点文章 <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="num" data-count="{{ $postCount }}" data-pad="2">{{ printf "%02d" $postCount }}</span>
+          <span class="lbl">篇文章 / Posts</span>
+        </div>
+        <div class="stat">
+          <span class="num" data-count="{{ int $world.count }}" data-pad="2">{{ printf "%02d" (int $world.count) }}</span>
+          <span class="lbl">件造物 / Works</span>
+        </div>
+        <div class="stat">
+          <span class="num">{{ .Site.Params.since }}</span>
+          <span class="lbl">开始写 / Since</span>
+        </div>
+      </div>
+    </div>
+
+    <a class="portal-card" href="{{ $agentic }}" target="_blank" rel="noopener noreferrer" aria-label="进入 AGENTIC WORLD">
+      <span class="portal-media">
+        <img src="{{ partial "url.html" "/images/agentic-world/videos.jpg" }}" alt="AGENTIC WORLD 先导片：糖果色全息工作台上的 Q 版 AI 小 agent" loading="eager" decoding="async">
+      </span>
+      <span class="portal-scrim" aria-hidden="true"></span>
+      <span class="portal-top">
+        <span class="live"><i aria-hidden="true"></i>LIVE</span>
+        <span class="mono">CH.01 / WORLD</span>
+      </span>
+      <span class="portal-info">
+        <span class="portal-en mono">MY AGENTIC WORLD</span>
+        <strong>一个和模型一起造出来的小世界</strong>
+        <span class="portal-foot">
+          <span>{{ $world.count }} 件作品 · 3 个频道</span>
+          <span class="enter">ENTER <span aria-hidden="true">↗</span></span>
+        </span>
+      </span>
+    </a>
+  </div>
+
+  <div class="wrap hero-foot">
+    <span class="mono hero-foot-note">SCROLL TO EXPLORE</span>
+    <span class="hero-foot-line" aria-hidden="true"></span>
+    <span class="mono hero-foot-note">ASIA · UTC+8</span>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {{ range seq 2 }}
+    <div class="marquee-group">
+      <span>WRITING</span><b>✦</b>
+      <span>IMAGES</span><b>✦</b>
+      <span>MOTION</span><b>✦</b>
+      <span>PLAYGROUND</span><b>✦</b>
+      <span>AGENTIC WORLD</span><b>✦</b>
+      <span>FRONTEND</span><b>✦</b>
+      <span>ALL MADE IN THE OPEN</span><b>✦</b>
+    </div>
+    {{ end }}
+  </div>
+</div>
+
+<section class="section wrap" id="worlds">
+  <div class="section-head" data-reveal>
+    <span class="kicker">Worlds — 03</span>
+    <h2 class="display">一个入口，<br><span class="gradient-text">三个方向。</span></h2>
+    <p class="section-note">造物、写字、开源。每一条都通向我在做的某件事。</p>
+  </div>
+
+  <div class="world-grid">
+    <a class="world world-main" href="{{ $agentic }}" target="_blank" rel="noopener noreferrer" data-reveal>
+      <span class="world-media">
+        <img src="{{ partial "url.html" "/images/agentic-world/videos.jpg" }}" alt="" loading="lazy" decoding="async">
+      </span>
+      <span class="world-scrim" aria-hidden="true"></span>
+      <span class="world-top">
+        <span class="mono">01 / AGENTIC WORLD</span>
+        <span class="live"><i aria-hidden="true"></i>LIVE</span>
+      </span>
+      <span class="world-body">
+        <span class="world-en mono">MY AGENTIC WORLD</span>
+        <strong class="world-title">和模型一起，<br>造一个世界。</strong>
+        <span class="world-desc">影像、动态、小游戏。没有后台，没有 CMS，一件作品就是一个文件夹。</span>
+        <span class="world-tiles">
+          {{ range $channels }}
+            {{ $ch := . }}
+            {{ range $world.covers }}
+              {{ if eq .kind $ch.kind }}
+              <span class="tile" style="background-image:url('{{ partial "url.html" .file }}')">
+                <em>{{ $ch.label }} / {{ $ch.en }}</em>
+              </span>
+              {{ end }}
+            {{ end }}
+          {{ end }}
+        </span>
+        <span class="world-foot">
+          <span>{{ $world.count }} works · {{ $world.kinds.images }} img · {{ $world.kinds.videos }} motion · {{ $world.kinds.games }} play</span>
+          <span class="enter">进入世界 <span aria-hidden="true">↗</span></span>
+        </span>
+      </span>
+    </a>
+
+    <a class="world world-small" href="{{ partial "url.html" "/posts/" }}" data-reveal style="--d:80ms">
+      <span class="world-top">
+        <span class="mono">02 / WRITING</span>
+        <span class="mono">{{ $postCount }} POST{{ if ne $postCount 1 }}S{{ end }}</span>
+      </span>
+      <span class="world-body">
+        <span class="world-en mono">THE BLOG</span>
+        <strong class="world-title">写过的东西，<br>都留在这里。</strong>
+        <span class="world-desc">前端工程、浏览器、JavaScript，以及一些解决问题的现场记录。</span>
+        {{ with index $sorted 0 }}
+        <span class="world-latest">
+          <span class="mono">LATEST</span>
+          <span>{{ .Title }}</span>
+        </span>
+        {{ end }}
+        <span class="world-foot">
+          <span>{{ $postCount }} 篇文章</span>
+          <span class="enter">全部文章 <span aria-hidden="true">→</span></span>
+        </span>
+      </span>
+    </a>
+
+    <a class="world world-small" href="{{ $github }}" target="_blank" rel="noopener noreferrer" data-reveal style="--d:160ms">
+      <span class="world-top">
+        <span class="mono">03 / OPEN SOURCE</span>
+        <span class="mono">GITHUB ↗</span>
+      </span>
+      <span class="world-body">
+        <span class="world-en mono">THE REPOS</span>
+        <strong class="world-title">代码、实验，<br>还有没写完的。</strong>
+        <span class="world-desc">博客源码、agentic world，以及一些随手写的小工具，都在 GitHub 上。</span>
+        <span class="world-foot">
+          <span>@TheScenery</span>
+          <span class="enter">去 GitHub <span aria-hidden="true">↗</span></span>
+        </span>
+      </span>
+    </a>
+  </div>
+</section>
+
+<section class="section wrap" id="from-the-world">
+  <div class="section-bar" data-reveal>
+    <div>
+      <span class="kicker">Live — AGENTIC WORLD</span>
+      <h2 class="display">世界还在长。</h2>
+    </div>
+    <a class="text-link mono" href="{{ $agentic }}" target="_blank" rel="noopener noreferrer">进入世界 <span aria-hidden="true">↗</span></a>
+  </div>
+  {{- $kindLabel := dict "images" "影像" "videos" "动态" "games" "游乐" -}}
+  <ul class="live-grid">
+    {{ range $i, $w := $world.latest }}
+    <li data-reveal style="--d:{{ mul $i 45 }}ms">
+      <a class="live-card" href="{{ $agentic }}{{ $w.url }}" target="_blank" rel="noopener noreferrer">
+        <span class="live-top mono">
+          <span>{{ index $kindLabel $w.kind }}</span>
+          <span>{{ $w.date }}</span>
+        </span>
+        <span class="live-title">{{ $w.title }}</span>
+        <span class="live-desc">{{ $w.description | truncate 64 }}</span>
+        <span class="live-tags">{{ range $w.tags }}#{{ . }} {{ end }}</span>
+        <span class="live-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+
+<section class="section wrap" id="writing">
+  <div class="section-bar" data-reveal>
+    <div>
+      <span class="kicker">Writing — {{ $postCount }}</span>
+      <h2 class="display">最近写的。</h2>
+    </div>
+    <a class="text-link mono" href="{{ partial "url.html" "/posts/" }}">全部文章 <span aria-hidden="true">→</span></a>
+  </div>
+
+  <ol class="post-list">
+    {{ range $i, $p := $latest }}
+    <li data-reveal style="--d:{{ mul $i 45 }}ms">
+      <a class="post-row" href="{{ $p.RelPermalink }}">
+        <span class="post-index mono">{{ printf "%02d" (add $i 1) }}</span>
+        <span class="post-date mono">{{ $p.PublishDate.Format "2006.01.02" }}</span>
+        <span class="post-main">
+          <span class="post-title">{{ $p.Title }}</span>
+          <span class="post-sub">{{ with index $p.Params.categories }}{{ index . 0 }}{{ else }}笔记{{ end }}</span>
+        </span>
+        <span class="post-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    {{ end }}
+  </ol>
+</section>
+
+<section class="section wrap about" id="about">
+  <div class="about-copy" data-reveal>
+    <span class="kicker">About — TheScenery</span>
+    <h2 class="display">在代码与模型之间，<br><span class="gradient-text">造一点风景。</span></h2>
+    <p>
+      前端工程师，长期在浏览器里讨生活。喜欢把复杂的东西拆开看，也喜欢把奇怪的想法做成能跑的东西。
+      这个站点是 2018 年开始写的博客，现在被我改造成了自己的门户。
+    </p>
+    <p>
+      最近在做 <a href="{{ $agentic }}" target="_blank" rel="noopener noreferrer">AGENTIC WORLD</a>——
+      一个用模型生成影像、动态和小游戏，再自己策展、归档、搭出来的小世界。
+    </p>
+    <div class="about-links">
+      <a class="text-link mono" href="{{ $github }}" target="_blank" rel="noopener noreferrer">GITHUB <span aria-hidden="true">↗</span></a>
+      <a class="text-link mono" href="{{ partial "url.html" "index.xml" }}">RSS <span aria-hidden="true">↗</span></a>
+      <a class="text-link mono" href="{{ $agentic }}" target="_blank" rel="noopener noreferrer">AGENTIC WORLD <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <aside class="now" data-reveal style="--d:100ms">
+    <div class="now-head">
+      <span class="mono">NOW / {{ now.Format "2006.01" }}</span>
+      <span class="now-dot" aria-hidden="true"></span>
+    </div>
+    <ul class="now-list">
+      <li>
+        <span class="now-tag mono">BUILDING</span>
+        <span><strong>AGENTIC WORLD</strong> —— 继续往里丢影像、动态和游戏。</span>
+      </li>
+      <li>
+        <span class="now-tag mono">WRITING</span>
+        <span>前端工程、浏览器与 JavaScript 的笔记，偶尔写点别的。</span>
+      </li>
+      <li>
+        <span class="now-tag mono">LEARNING</span>
+        <span>agent 工作流、生成式影像，以及怎么让模型真的帮上忙。</span>
+      </li>
+    </ul>
+  </aside>
+</section>
+{{ end }}

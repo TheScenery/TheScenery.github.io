@@ -1,0 +1,40 @@
+{{- $agentic := .Site.Params.agenticWorld -}}
+{{- $github := .Site.Params.github -}}
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="mono">THESCENERY / PORTAL</span>
+      </div>
+      <p class="footer-line">在代码与模型之间，造一点风景。</p>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-col">
+        <span class="mono footer-label">Navigate</span>
+        <a href="{{ partial "url.html" "/" }}">首页</a>
+        <a href="{{ partial "url.html" "/posts/" }}">全部文章</a>
+        <a href="{{ partial "url.html" "/#worlds" }}">世界</a>
+        <a href="{{ partial "url.html" "/#about" }}">关于</a>
+      </div>
+      <div class="footer-col">
+        <span class="mono footer-label">Elsewhere</span>
+        <a href="{{ $agentic }}" target="_blank" rel="noopener noreferrer">AGENTIC WORLD ↗</a>
+        <a href="{{ $github }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="{{ partial "url.html" "index.xml" }}">RSS ↗</a>
+      </div>
+      <div class="footer-col">
+        <span class="mono footer-label">Colophon</span>
+        <span>Hugo · 手写主题</span>
+        <span>SF / PingFang / Mono</span>
+        <span>© {{ now.Year }} {{ .Site.Params.author }}</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="mono">BUILT IN THE OPEN — EST. {{ .Site.Params.since }}</span>
+      <a class="footer-top-link mono" href="#top">回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>

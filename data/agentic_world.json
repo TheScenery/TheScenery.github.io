@@ -1,0 +1,109 @@
+{
+  "name": "MY AGENTIC WORLD",
+  "updated": "2026-12-04",
+  "count": 15,
+  "kinds": {
+    "images": 7,
+    "videos": 5,
+    "games": 3
+  },
+  "latest": [
+    {
+      "kind": "images",
+      "slug": "merry-christmas-2026",
+      "title": "Merry Christmas · 雪夜松枝",
+      "description": "一段安静的雪夜：结霜的松枝缠着暖金小灯，远处木屋透出灯火。为 2026 年圣诞做的一张竖版贺卡。",
+      "date": "2026-12-04",
+      "tags": [
+        "海报",
+        "节日",
+        "雪夜",
+        "文字排版"
+      ],
+      "url": "/images/merry-christmas-2026/"
+    },
+    {
+      "kind": "games",
+      "slug": "glow-snake",
+      "title": "食光 GLOW SNAKE",
+      "description": "吃掉光点，身体变长，世界变快。棋盘会铺满窗口：撞墙或咬到自己就结束，看看你能把这条光蛇养到多长。",
+      "date": "2026-12-04",
+      "tags": [
+        "街机",
+        "贪吃蛇"
+      ],
+      "url": "/games/glow-snake/"
+    },
+    {
+      "kind": "videos",
+      "slug": "agentic-world",
+      "title": "AGENTIC WORLD",
+      "description": "门户的同名先导片。全息工作台上，几个 Q 版 AI 小 agent 正在协作——一个生成图片，一个剪辑视频，一个用彩色积木搭游戏关卡。它们的作品变成发光的模块飞进中央小世界，最后所有小 agent 停下手头工作，面向镜头开心挥手。无文字、无 logo、无水印。",
+      "date": "2026-12-02",
+      "tags": [
+        "先导片",
+        "3D 动画",
+        "Q 版"
+      ],
+      "url": "/videos/agentic-world/"
+    },
+    {
+      "kind": "videos",
+      "slug": "reading-afternoon",
+      "title": "读书的午后",
+      "description": "固定镜头的一段午后：一个人坐在沙发上翻书，光线从窗帘后面慢慢移过来。5 秒，一镜到底，没有剪辑。",
+      "date": "2026-12-01",
+      "tags": [
+        "人物",
+        "日常",
+        "一镜到底"
+      ],
+      "url": "/videos/reading-afternoon/"
+    },
+    {
+      "kind": "games",
+      "slug": "lumen",
+      "title": "光契 LUMEN",
+      "description": "移动光标收集漂浮的光点，连续命中会放大得分。45 秒一局，适合在等咖啡的时候玩一局。",
+      "date": "2026-11-30",
+      "tags": [
+        "街机",
+        "收集"
+      ],
+      "url": "/games/lumen/"
+    },
+    {
+      "kind": "images",
+      "slug": "tidal-memory",
+      "title": "潮汐记忆",
+      "description": "三幅一组。潮水退去后留在滩涂上的纹路，被重新解释成光与色的沉积层。同一套色彩在不同比例里流动，像同一次潮汐的三个瞬间。",
+      "date": "2026-11-28",
+      "tags": [
+        "生成艺术",
+        "系列",
+        "抽象"
+      ],
+      "url": "/images/tidal-memory/"
+    }
+  ],
+  "covers": [
+    {
+      "kind": "images",
+      "file": "/images/agentic-world/images.jpg",
+      "title": "Merry Christmas · 雪夜松枝",
+      "url": "/images/merry-christmas-2026/"
+    },
+    {
+      "kind": "videos",
+      "file": "/images/agentic-world/videos.jpg",
+      "title": "AGENTIC WORLD",
+      "url": "/videos/agentic-world/"
+    },
+    {
+      "kind": "games",
+      "file": "/images/agentic-world/games.svg",
+      "title": "食光 GLOW SNAKE",
+      "url": "/games/glow-snake/"
+    }
+  ]
+}

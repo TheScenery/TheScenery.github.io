@@ -1,0 +1,26 @@
+# If your site is in 'https', then make sure your base url isn't written using 'http' otherwise your sitemap would
+# contain http (as opposeed to https) URLs. This would affect Google indexing of your URLs.
+baseURL: "https://home.thescenery.top/"
+title: "TheScenery"
+theme: "thescenery-portal"
+enableRobotsTXT: true
+
+pagination:
+  pagerSize: 10
+
+params:
+  author: "TheScenery"
+  description: "在代码与模型之间，造一点风景。前端工程师，和模型一起造东西。"
+  agenticWorld: "https://agentic-world.thescenery.top"
+  github: "https://github.com/TheScenery"
+  since: 2018
+  mainSections: ["posts"]
+
+markup:
+  highlight:
+    noClasses: false
+    style: "github-dark"
+    lineNos: false
+  goldmark:
+    renderer:
+      unsafe: true

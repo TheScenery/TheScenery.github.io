@@ -1,0 +1,48 @@
+{{ define "main" }}
+{{- $cat := "" }}{{ with index .Params.categories 0 }}{{ $cat = . }}{{ end -}}
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+<article class="post wrap">
+  <header class="post-head" data-reveal>
+    <div class="post-kicker">
+      <span class="kicker">Writing{{ with $cat }} — {{ . }}{{ end }}</span>
+      <span class="mono post-kicker-date">{{ .PublishDate.Format "2006.01.02" }}</span>
+    </div>
+    <h1 class="article-title">{{ .Title }}</h1>
+    {{ with .Description }}<p class="post-desc">{{ . }}</p>{{ end }}
+    <div class="post-meta mono">
+      <span>{{ .ReadingTime }} MIN READ</span>
+      <span class="sep">·</span>
+      <span>{{ .WordCount }} WORDS</span>
+      {{ with .Params.tags }}
+      <span class="sep">·</span>
+      <span class="post-tags">
+        {{ range . }}<a href="{{ partial "url.html" "tags/" }}{{ . | urlize }}/">#{{ . }}</a>{{ end }}
+      </span>
+      {{ end }}
+    </div>
+  </header>
+
+  <div class="prose" data-reveal>
+    {{ .Content }}
+  </div>
+
+  <footer class="post-foot">
+    <a class="text-link mono" href="{{ partial "url.html" "/posts/" }}">← 全部文章</a>
+    <nav class="post-nav" aria-label="文章导航">
+      {{ with .PrevInSection }}
+      <a class="post-nav-item" href="{{ .RelPermalink }}">
+        <span class="mono">PREV</span>
+        <span>{{ .Title }}</span>
+      </a>
+      {{ end }}
+      {{ with .NextInSection }}
+      <a class="post-nav-item is-next" href="{{ .RelPermalink }}">
+        <span class="mono">NEXT</span>
+        <span>{{ .Title }}</span>
+      </a>
+      {{ end }}
+    </nav>
+  </footer>
+</article>
+{{ end }}

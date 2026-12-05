@@ -1,0 +1,22 @@
+{{- $agentic := .Site.Params.agenticWorld -}}
+{{- $github := .Site.Params.github -}}
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ partial "url.html" "/" }}" aria-label="TheScenery 首页">
+      <span class="mark" aria-hidden="true"></span>
+      <span>THESCENERY<em> / </em>HOME</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="site-nav" aria-label="主导航">
+      <a href="{{ partial "url.html" "/#worlds" }}" {{ if and .IsHome true }}data-active="true"{{ end }}>世界</a>
+      <a href="{{ partial "url.html" "posts/" }}"{{ if eq .Section "posts" }} aria-current="page"{{ end }}>文章</a>
+      <a href="{{ partial "url.html" "/#about" }}">关于</a>
+      <a class="nav-ext" href="{{ $agentic }}" target="_blank" rel="noopener noreferrer">AGENTIC WORLD</a>
+      <a class="nav-ext" href="{{ $github }}" target="_blank" rel="noopener noreferrer">GITHUB</a>
+    </nav>
+  </div>
+</header>

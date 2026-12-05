@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="lost wrap">
+  <span class="kicker">404 — Lost in the scenery</span>
+  <h1 class="lost-title">走丢了<span class="accent">。</span></h1>
+  <p class="page-note">这个地址不存在，或者已经搬走了。要不回首页看看？</p>
+  <div class="hero-actions">
+    <a class="btn btn-acid" href="{{ partial "url.html" "/" }}">回到首页 <span aria-hidden="true">→</span></a>
+    <a class="btn btn-ghost" href="{{ partial "url.html" "/posts/" }}">看看文章</a>
+  </div>
+</section>
+{{ end }}

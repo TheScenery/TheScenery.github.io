@@ -1,0 +1,25 @@
+{{ define "main" }}
+<div class="page-head wrap">
+  <span class="kicker">Writing — {{ len .Pages }}</span>
+  <h1 class="page-title display">#{{ .Title }}<span class="accent">.</span></h1>
+  <p class="page-note">这个标签下的全部文章。</p>
+  <a class="text-link mono" href="{{ partial "url.html" "/posts/" }}">← 全部文章</a>
+</div>
+<div class="wrap archive">
+  <ol class="post-list">
+    {{ range $i, $p := .Pages }}
+    <li data-reveal style="--d:{{ mul $i 35 }}ms">
+      <a class="post-row" href="{{ $p.RelPermalink }}">
+        <span class="post-index mono">{{ printf "%02d" (add $i 1) }}</span>
+        <span class="post-date mono">{{ $p.PublishDate.Format "2006.01.02" }}</span>
+        <span class="post-main">
+          <span class="post-title">{{ $p.Title }}</span>
+          <span class="post-sub">{{ with index $p.Params.categories }}{{ index . 0 }}{{ else }}笔记{{ end }}</span>
+        </span>
+        <span class="post-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    {{ end }}
+  </ol>
+</div>
+{{ end }}

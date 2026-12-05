@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="46"/></filter>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="tiny" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter>
+    <linearGradient id="snake" x1="220" y1="640" x2="900" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7cf5c8"/>
+      <stop offset=".55" stop-color="#b8ff8a"/>
+      <stop offset="1" stop-color="#d8ff4f"/>
+    </linearGradient>
+    <radialGradient id="food" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fffdf0"/>
+      <stop offset=".4" stop-color="#ffe39a"/>
+      <stop offset="1" stop-color="#ffb45c" stop-opacity=".9"/>
+    </radialGradient>
+    <radialGradient id="foodHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity=".45"/>
+      <stop offset=".5" stop-color="#ffd27a" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ambient" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7cf5c8" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#7cf5c8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="50%" cy="46%" r="72%">
+      <stop offset=".5" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".78"/>
+    </radialGradient>
+    <clipPath id="boardClip"><rect x="150" y="120" width="900" height="680" rx="34"/></clipPath>
+  </defs>
+
+  <rect width="1200" height="900" fill="#050506"/>
+  <circle cx="430" cy="280" r="430" fill="url(#ambient)"/>
+  <circle cx="1020" cy="780" r="360" fill="#ffd27a" opacity=".05" filter="url(#soft)"/>
+
+  <rect x="150" y="120" width="900" height="680" rx="34" fill="#ffffff" opacity=".018"/>
+  <rect x="151" y="121" width="898" height="678" rx="33" fill="none" stroke="#ffffff" stroke-opacity=".08"/>
+
+  <g clip-path="url(#boardClip)" stroke="#ffffff" stroke-opacity=".035" stroke-width="1">
+    <path d="M210 120V800M270 120V800M330 120V800M390 120V800M450 120V800M510 120V800M570 120V800M630 120V800M690 120V800M750 120V800M810 120V800M870 120V800M930 120V800M990 120V800"/>
+    <path d="M150 180H1050M150 240H1050M150 300H1050M150 360H1050M150 420H1050M150 480H1050M150 540H1050M150 600H1050M150 660H1050M150 720H1050M150 780H1050"/>
+  </g>
+
+  <g fill="none" stroke="#d8ff4f" stroke-opacity=".5" stroke-width="2">
+    <path d="M166 190V154H202M1034 190V154H998M166 730V766H202M1034 730V766H998"/>
+  </g>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M220 640H430Q470 640 470 600V420Q470 380 510 380H660Q700 380 700 340V260Q700 220 740 220H860"
+          stroke="#d8ff4f" stroke-opacity=".16" stroke-width="96" filter="url(#glow)"/>
+    <path d="M220 640H430Q470 640 470 600V420Q470 380 510 380H660Q700 380 700 340V260Q700 220 740 220H860"
+          stroke="url(#snake)" stroke-width="56"/>
+    <path d="M220 640H430Q470 640 470 600V420Q470 380 510 380H660Q700 380 700 340V260Q700 220 740 220H860"
+          stroke="#ffffff" stroke-opacity=".22" stroke-width="9"/>
+  </g>
+
+  <g>
+    <circle cx="860" cy="220" r="80" fill="#d8ff4f" opacity=".16" filter="url(#glow)"/>
+    <circle cx="860" cy="220" r="33" fill="#d8ff4f"/>
+    <circle cx="850" cy="210" r="10" fill="#fdffe6" opacity=".9"/>
+    <circle cx="882" cy="205" r="5" fill="#0b1002"/>
+    <circle cx="882" cy="235" r="5" fill="#0b1002"/>
+  </g>
+
+  <g>
+    <circle cx="948" cy="620" r="130" fill="url(#foodHalo)"/>
+    <circle cx="948" cy="620" r="56" fill="none" stroke="#ffd27a" stroke-opacity=".3"/>
+    <circle cx="948" cy="620" r="34" fill="url(#food)"/>
+    <g stroke="#ffe8b8" stroke-opacity=".5" stroke-width="2">
+      <path d="M948 548V566M948 674V692M876 620H894M1002 620H1020"/>
+    </g>
+  </g>
+
+  <g fill="#d8ff4f">
+    <circle cx="300" cy="300" r="3" opacity=".5"/>
+    <circle cx="1000" cy="360" r="2.5" opacity=".4"/>
+    <circle cx="760" cy="700" r="3" opacity=".35"/>
+    <circle cx="350" cy="720" r="2" opacity=".3"/>
+  </g>
+
+
+  <rect width="1200" height="900" fill="url(#vig)"/>
+  <rect width="1200" height="900" filter="url(#grain)" opacity=".1" style="mix-blend-mode:overlay"/>
+</svg>

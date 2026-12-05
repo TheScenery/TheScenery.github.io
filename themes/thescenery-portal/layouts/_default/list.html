@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{- $posts := .Pages -}}
+<div class="page-head wrap">
+  <span class="kicker">Writing — {{ len $posts }}</span>
+  <h1 class="page-title display">写过的东西，<br><span class="gradient-text">都留在这里。</span></h1>
+  <p class="page-note">前端工程、浏览器、JavaScript，以及一些解决问题的现场记录。从 2018 年写到现在，慢，但没停。</p>
+
+  {{ with site.Taxonomies.tags }}
+  <div class="tag-bar">
+    {{ range first 14 .ByCount }}
+    <a class="tag-pill" href="{{ .Page.RelPermalink }}">#{{ .Page.Title }} <span>{{ .Count }}</span></a>
+    {{ end }}
+  </div>
+  {{ end }}
+</div>
+
+<div class="wrap archive">
+  {{ range $posts.GroupByDate "2006" }}
+  <section class="archive-year">
+    <h2 class="year mono">{{ .Key }}</h2>
+    <ol class="post-list">
+      {{ range $i, $p := .Pages }}
+      <li data-reveal style="--d:{{ mul $i 35 }}ms">
+        <a class="post-row" href="{{ $p.RelPermalink }}">
+          <span class="post-index mono">{{ printf "%02d" (add $i 1) }}</span>
+          <span class="post-date mono">{{ $p.PublishDate.Format "01.02" }}</span>
+          <span class="post-main">
+            <span class="post-title">{{ $p.Title }}</span>
+            <span class="post-sub">{{ with index $p.Params.categories }}{{ index . 0 }}{{ else }}笔记{{ end }}</span>
+          </span>
+          <span class="post-arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      {{ end }}
+    </ol>
+  </section>
+  {{ end }}
+</div>
+{{ end }}

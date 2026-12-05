@@ -1,0 +1,6 @@
+{{- $u := . -}}
+{{- if or (hasPrefix $u "http://") (hasPrefix $u "https://") (hasPrefix $u "//") (hasPrefix $u "data:") (hasPrefix $u "mailto:") -}}
+  {{- $u -}}
+{{- else -}}
+  {{- strings.TrimPrefix "/" $u | relURL -}}
+{{- end -}}
