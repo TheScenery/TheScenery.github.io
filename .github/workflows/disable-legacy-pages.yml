@@ -1,4 +1,4 @@
-name: Disable legacy Pages build
+name: Switch Pages source to GitHub Actions
 
 on:
   push:
@@ -7,23 +7,17 @@ on:
   workflow_dispatch:
 
 permissions:
-  actions: write
+  pages: write
   contents: read
 
 jobs:
-  disable:
+  switch:
     runs-on: ubuntu-latest
     steps:
-      - name: Disable pages-build-deployment
+      - name: Set Pages build type to workflow
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          id="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows" --jq '.workflows[] | select(.path == "dynamic/pages/pages-build-deployment") | .id')"
-          if [ -z "$id" ]; then
-            echo "Legacy Pages workflow not found."
-            exit 0
-          fi
-          echo "Disabling workflow $id"
-          gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/${id}/disable"
-          echo "Done."
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow
+          echo "Pages source updated."
