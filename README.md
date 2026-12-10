@@ -48,11 +48,11 @@ hugo new posts/my-new-post.md
 
 ## 与 AGENTIC WORLD 解耦
 
-首页只保留 AGENTIC WORLD 的入口、三个频道简介和本地封面，不读取对方的 `works.json`、
+首页只保留 AGENTIC WORLD 的入口、四个频道简介和本地封面，不读取对方的 `works.json`、
 作品数量或最新作品列表。AGENTIC WORLD 增删作品不会影响博客的构建与发布。
 
 - 入口地址：`hugo.yml` 里的 `params.agenticWorld`
-- 频道链接：AGENTIC WORLD 的 `/images/`、`/videos/`、`/games/`
+- 频道链接：AGENTIC WORLD 的 `/images/`、`/videos/`、`/games/`、`/tools/`
 - 首页文案与频道卡片：`themes/thescenery-portal/layouts/index.html`
 - 首页封面：`static/images/agentic-world/`
 

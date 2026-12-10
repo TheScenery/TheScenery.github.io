@@ -23,7 +23,13 @@
     "image" "/images/agentic-world/games.svg"
     "title" "可以直接上手玩的小游戏"
     "desc" "打开就能玩，没有安装，没有登录。"
-    "tags" "#playground #game #web") -}}
+    "tags" "#playground #game #web")
+  (dict
+    "label" "工具" "en" "TOOLBOX" "path" "/tools/"
+    "image" "/images/agentic-world/tools.svg"
+    "title" "打开就能用的小工具"
+    "desc" "提示词拼装台、浏览器小工具，打开即用，数据留在本地。"
+    "tags" "#tools #prompt #local") -}}
 
 <section class="hero">
   <div class="hero-aurora" aria-hidden="true">
@@ -46,7 +52,7 @@
 
       <p class="hero-lede">
         我是 <strong>TheScenery</strong>。白天写程序，晚上和模型一起造东西。
-        这里是我所有世界的入口——<strong>文字、影像、动态，还有可以直接上手玩的小游戏</strong>。
+        这里是我所有世界的入口——<strong>文字、影像、动态、小游戏，还有打开就能用的小工具</strong>。
       </p>
 
       <div class="hero-actions">
@@ -62,7 +68,7 @@
           <span class="lbl">篇文章 / Posts</span>
         </div>
         <div class="stat">
-          <span class="num" data-count="3" data-pad="2">03</span>
+          <span class="num" data-count="4" data-pad="2">04</span>
           <span class="lbl">个频道 / Channels</span>
         </div>
         <div class="stat">
@@ -83,9 +89,9 @@
       </span>
       <span class="portal-info">
         <span class="portal-en mono">MY AGENTIC WORLD</span>
-        <strong>一个和模型一起造出来的小世界</strong>
+        <strong>一个和模型一起造出来的个人造物宇宙</strong>
         <span class="portal-foot">
-          <span>影像 · 动态 · 游乐</span>
+          <span>影像 · 动态 · 游乐 · 工具</span>
           <span class="enter">ENTER <span aria-hidden="true">↗</span></span>
         </span>
       </span>
@@ -107,6 +113,7 @@
       <span>IMAGES</span><b>✦</b>
       <span>MOTION</span><b>✦</b>
       <span>PLAYGROUND</span><b>✦</b>
+      <span>TOOLBOX</span><b>✦</b>
       <span>AGENTIC WORLD</span><b>✦</b>
       <span>FRONTEND</span><b>✦</b>
       <span>ALL MADE IN THE OPEN</span><b>✦</b>
@@ -135,7 +142,7 @@
       <span class="world-body">
         <span class="world-en mono">MY AGENTIC WORLD</span>
         <strong class="world-title">和模型一起，<br>造一个世界。</strong>
-        <span class="world-desc">影像、动态、小游戏。没有后台，没有 CMS，一件作品就是一个文件夹。</span>
+        <span class="world-desc">影像、动态、小游戏、小工具。没有后台，没有 CMS，一件作品就是一个文件夹。</span>
         <span class="world-tiles">
           {{ range $channels }}
           <span class="tile" style="background-image:url('{{ partial "url.html" .image }}')">
@@ -144,7 +151,7 @@
           {{ end }}
         </span>
         <span class="world-foot">
-          <span>IMAGES · MOTION · PLAYGROUND</span>
+          <span>IMAGES · MOTION · PLAYGROUND · TOOLBOX</span>
           <span class="enter">进入世界 <span aria-hidden="true">↗</span></span>
         </span>
       </span>
@@ -252,7 +259,7 @@
     </p>
     <p>
       最近在做 <a href="{{ $agentic }}" target="_blank" rel="noopener noreferrer">AGENTIC WORLD</a>——
-      一个用模型生成影像、动态和小游戏，再自己策展、归档、搭出来的小世界。
+      一个用模型生成影像、动态、小游戏和小工具，再自己策展、归档、搭出来的个人造物宇宙。
     </p>
     <div class="about-links">
       <a class="text-link mono" href="{{ $github }}" target="_blank" rel="noopener noreferrer">GITHUB <span aria-hidden="true">↗</span></a>
@@ -269,7 +276,7 @@
     <ul class="now-list">
       <li>
         <span class="now-tag mono">BUILDING</span>
-        <span><strong>AGENTIC WORLD</strong> —— 继续往里丢影像、动态和游戏。</span>
+        <span><strong>AGENTIC WORLD</strong> —— 继续往里丢影像、动态、游戏和工具。</span>
       </li>
       <li>
         <span class="now-tag mono">WRITING</span>
