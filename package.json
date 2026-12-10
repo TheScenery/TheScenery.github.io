@@ -5,7 +5,6 @@
   "description": "TheScenery personal portal — Hugo source for home.thescenery.top",
   "scripts": {
     "dev": "hugo server -D",
-    "build": "hugo --gc --minify",
-    "sync:world": "node scripts/sync-agentic-world.mjs"
+    "build": "hugo --gc --minify"
   }
 }

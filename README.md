@@ -10,23 +10,20 @@
 - [Hugo](https://gohugo.io/) 0.156+，无前端框架、无构建依赖
 - 手写主题 `themes/thescenery-portal`：深黑底、酸性绿、大字排版、mono 标签
 - 文章是普通 Markdown，放在 `content/posts/`
-- 首页的「世界还在长」区块从 `data/agentic_world.json` 读取，由脚本从 my-agentic-world 同步
+- AGENTIC WORLD 只作为外部入口，首页使用固定的文案与本地封面，不读取对方实时数据
 
 ## 目录
 
 ```text
 .github/workflows/deploy.yml      推送 master 后自动构建并发布 Pages
-.github/workflows/sync-agentic-world.yml  定时从线上同步 AGENTIC WORLD 数据
 content/posts/                    文章
 themes/thescenery-portal/         当前使用的门户主题
   layouts/                        模板
   static/css/portal.css           设计系统与页面样式
   static/js/portal.js             交互（导航、滚动揭示、阅读进度、复制代码）
 themes/hugo-theme-flat/           迁移前使用的旧主题，保留作参考，不再启用
-data/agentic_world.json           从 AGENTIC WORLD 同步的作品索引
-static/images/agentic-world/      同步过来的封面
+static/images/agentic-world/      首页使用的 AGENTIC WORLD 静态封面
 static/blog/index.html            旧 /blog/ 链接的跳转页
-scripts/sync-agentic-world.mjs    同步脚本
 ```
 
 ## 本地开发
@@ -49,26 +46,15 @@ hugo new posts/my-new-post.md
 文章 front matter 里的 `draft: true` 不会出现在线上。图片放在 `static/images/`，Markdown 里写
 `/images/xxx.png` 即可，主题会自动处理子路径部署。
 
-## 同步 AGENTIC WORLD
+## 与 AGENTIC WORLD 解耦
 
-线上会自动同步：`Sync AGENTIC WORLD` 工作流每 30 分钟拉取一次
-<https://agentic-world.thescenery.top/works.json>，更新 `data/agentic_world.json`，
-有变化时自动提交并触发 Pages 重新发布。也可以在 Actions 页面手动运行该工作流。
+首页只保留 AGENTIC WORLD 的入口、三个频道简介和本地封面，不读取对方的 `works.json`、
+作品数量或最新作品列表。AGENTIC WORLD 增删作品不会影响博客的构建与发布。
 
-本地想立即同步线上数据：
-
-```bash
-cd TheScenery.github.io
-node scripts/sync-agentic-world.mjs --remote
-```
-
-如果要用本地 `../my-agentic-world` 的构建产物（并把封面复制到
-`static/images/agentic-world/`）：
-
-```bash
-cd ../my-agentic-world && npm run build
-cd ../TheScenery.github.io && npm run sync:world
-```
+- 入口地址：`hugo.yml` 里的 `params.agenticWorld`
+- 频道链接：AGENTIC WORLD 的 `/images/`、`/videos/`、`/games/`
+- 首页文案与频道卡片：`themes/thescenery-portal/layouts/index.html`
+- 首页封面：`static/images/agentic-world/`
 
 ## 发布
 
