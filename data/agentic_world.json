@@ -1,13 +1,30 @@
 {
   "name": "MY AGENTIC WORLD",
-  "updated": "2026-12-04",
-  "count": 15,
+  "updated": "2026-12-08",
+  "count": 16,
   "kinds": {
     "images": 7,
-    "videos": 5,
+    "videos": 6,
     "games": 3
   },
   "latest": [
+    {
+      "kind": "videos",
+      "slug": "daxue-xian",
+      "title": "大雪 · 西安",
+      "description": "大雪节气这天，西安真的下起了大雪。小雪人和小橘猫在城墙前看雪——一场刚刚好的节气巧合。",
+      "date": "2026-12-09",
+      "tags": [
+        "节气",
+        "西安",
+        "长安",
+        "3D 动画",
+        "Q 版",
+        "大雪",
+        "治愈"
+      ],
+      "url": "/videos/daxue-xian/"
+    },
     {
       "kind": "images",
       "slug": "merry-christmas-2026",
@@ -71,37 +88,24 @@
         "收集"
       ],
       "url": "/games/lumen/"
-    },
-    {
-      "kind": "images",
-      "slug": "tidal-memory",
-      "title": "潮汐记忆",
-      "description": "三幅一组。潮水退去后留在滩涂上的纹路，被重新解释成光与色的沉积层。同一套色彩在不同比例里流动，像同一次潮汐的三个瞬间。",
-      "date": "2026-11-28",
-      "tags": [
-        "生成艺术",
-        "系列",
-        "抽象"
-      ],
-      "url": "/images/tidal-memory/"
     }
   ],
   "covers": [
     {
       "kind": "images",
-      "file": "/images/agentic-world/images.jpg",
+      "file": "https://agentic-world.thescenery.top/works/images/merry-christmas-2026/01.webp",
       "title": "Merry Christmas · 雪夜松枝",
       "url": "/images/merry-christmas-2026/"
     },
     {
       "kind": "videos",
-      "file": "/images/agentic-world/videos.jpg",
-      "title": "AGENTIC WORLD",
-      "url": "/videos/agentic-world/"
+      "file": "https://agentic-world.thescenery.top/works/videos/daxue-xian/poster.jpg",
+      "title": "大雪 · 西安",
+      "url": "/videos/daxue-xian/"
     },
     {
       "kind": "games",
-      "file": "/images/agentic-world/games.svg",
+      "file": "https://agentic-world.thescenery.top/works/games/glow-snake/cover.svg",
       "title": "食光 GLOW SNAKE",
       "url": "/games/glow-snake/"
     }

@@ -16,6 +16,7 @@
 
 ```text
 .github/workflows/deploy.yml      推送 master 后自动构建并发布 Pages
+.github/workflows/sync-agentic-world.yml  定时从线上同步 AGENTIC WORLD 数据
 content/posts/                    文章
 themes/thescenery-portal/         当前使用的门户主题
   layouts/                        模板
@@ -50,15 +51,24 @@ hugo new posts/my-new-post.md
 
 ## 同步 AGENTIC WORLD
 
-先在 `../my-agentic-world` 里构建：
+线上会自动同步：`Sync AGENTIC WORLD` 工作流每 30 分钟拉取一次
+<https://agentic-world.thescenery.top/works.json>，更新 `data/agentic_world.json`，
+有变化时自动提交并触发 Pages 重新发布。也可以在 Actions 页面手动运行该工作流。
+
+本地想立即同步线上数据：
+
+```bash
+cd TheScenery.github.io
+node scripts/sync-agentic-world.mjs --remote
+```
+
+如果要用本地 `../my-agentic-world` 的构建产物（并把封面复制到
+`static/images/agentic-world/`）：
 
 ```bash
 cd ../my-agentic-world && npm run build
 cd ../TheScenery.github.io && npm run sync:world
 ```
-
-脚本会更新 `data/agentic_world.json`，并把首页用到的封面复制到
-`static/images/agentic-world/`。
 
 ## 发布
 

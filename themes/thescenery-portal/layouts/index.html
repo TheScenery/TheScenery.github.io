@@ -121,7 +121,7 @@
       <span class="world-body">
         <span class="world-en mono">MY AGENTIC WORLD</span>
         <strong class="world-title">和模型一起，<br>造一个世界。</strong>
-        <span class="world-desc">影像、动态、小游戏。没有后台，没有 CMS，一件作品就是一个文件夹。</span>
+        <span class="world-desc">影像、动态、小游戏{{ with $world.kinds.tools }}、小工具{{ end }}。没有后台，没有 CMS，一件作品就是一个文件夹。</span>
         <span class="world-tiles">
           {{ range $channels }}
             {{ $ch := . }}
@@ -135,7 +135,7 @@
           {{ end }}
         </span>
         <span class="world-foot">
-          <span>{{ $world.count }} works · {{ $world.kinds.images }} img · {{ $world.kinds.videos }} motion · {{ $world.kinds.games }} play</span>
+          <span>{{ $world.count }} works · {{ $world.kinds.images }} img · {{ $world.kinds.videos }} motion · {{ $world.kinds.games }} play{{ with $world.kinds.tools }} · {{ . }} tool{{ end }}</span>
           <span class="enter">进入世界 <span aria-hidden="true">↗</span></span>
         </span>
       </span>

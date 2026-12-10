@@ -1,0 +1,62 @@
+# Pull the latest AGENTIC WORLD index into the portal data file.
+# Runs hourly, and can also be triggered manually or by repository_dispatch.
+name: Sync AGENTIC WORLD
+
+on:
+  schedule:
+    # GitHub cron uses UTC. Check every 30 minutes.
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [agentic-world-updated]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-agentic-world
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Sync works.json
+        run: node scripts/sync-agentic-world.mjs --remote
+
+      - name: Commit changes
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No AGENTIC WORLD changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/agentic_world.json static/images/agentic-world
+          git commit -m "chore: sync AGENTIC WORLD"
+          git pull --rebase origin master
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger Pages deploy
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST \
+            -H "Accept: application/vnd.github+json" \
+            "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/dispatches" \
+            -f ref=master

@@ -1,48 +1,78 @@
 #!/usr/bin/env node
 /**
- * 把 my-agentic-world 的作品索引同步到门户：
- *   data/agentic_world.json          —— 首页统计 / 最新作品
- *   static/images/agentic-world/*    —— 首页用到的封面与先导片海报
+ * 把 AGENTIC WORLD 的作品索引同步到门户。
  *
- * 用法：node scripts/sync-agentic-world.mjs [path-to-my-agentic-world]
+ * 用法：
+ *   node scripts/sync-agentic-world.mjs
+ *     从 ../my-agentic-world 的本地构建产物同步，并把封面复制到 static/images/agentic-world/。
+ *   node scripts/sync-agentic-world.mjs --remote
+ *     从 https://agentic-world.thescenery.top/works.json 同步，封面直接使用线上 URL。
+ *   node scripts/sync-agentic-world.mjs --remote https://example.com
+ *     指定线上地址。
+ *
+ * 环境变量：
+ *   AGENTIC_WORLD_URL  线上地址（默认 https://agentic-world.thescenery.top）
+ *   AGENTIC_WORLD_DIR  本地仓库路径（默认 ~/programing/my-agentic-world）
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const root = process.cwd();
-const source = path.resolve(
-  process.argv[2] ?? path.join(process.env.HOME, 'programing/my-agentic-world'),
+const args = process.argv.slice(2);
+const remoteIndex = args.indexOf('--remote');
+const isRemote = remoteIndex !== -1;
+const remoteArg = isRemote ? args[remoteIndex + 1] : undefined;
+const remoteBase =
+  (remoteArg && !remoteArg.startsWith('--') ? remoteArg : process.env.AGENTIC_WORLD_URL) ??
+  'https://agentic-world.thescenery.top';
+const localSource = path.resolve(
+  !isRemote && args[0] && !args[0].startsWith('--')
+    ? args[0]
+    : (process.env.AGENTIC_WORLD_DIR ?? path.join(process.env.HOME ?? '', 'programing/my-agentic-world')),
 );
-const worksJson = path.join(source, 'dist/works.json');
-const publicDir = path.join(source, 'public');
+
 const outDir = path.join(root, 'static/images/agentic-world');
 const dataFile = path.join(root, 'data/agentic_world.json');
+const KIND_ORDER = ['images', 'videos', 'games', 'tools'];
 
-if (!fs.existsSync(worksJson)) {
-  console.error(`找不到 ${worksJson}，先在 my-agentic-world 里 npm run build。`);
-  process.exit(1);
+async function readIndex() {
+  if (isRemote) {
+    const base = remoteBase.replace(/\/+$/, '');
+    const url = `${base}/works.json`;
+    const res = await fetch(url, {
+      headers: { 'User-Agent': 'TheScenery-blog-sync' },
+    });
+    if (!res.ok) throw new Error(`拉取 ${url} 失败：HTTP ${res.status}`);
+    return { index: await res.json(), base, publicDir: null };
+  }
+
+  const worksJson = path.join(localSource, 'dist/works.json');
+  if (!fs.existsSync(worksJson)) {
+    throw new Error(`找不到 ${worksJson}，先在 my-agentic-world 里 npm run build。`);
+  }
+  return {
+    index: JSON.parse(fs.readFileSync(worksJson, 'utf8')),
+    base: null,
+    publicDir: path.join(localSource, 'public'),
+  };
 }
 
-const index = JSON.parse(fs.readFileSync(worksJson, 'utf8'));
-const works = [...index.works].sort((a, b) => b.date.localeCompare(a.date));
+function remoteCover(work, base) {
+  if (/^https?:\/\//i.test(work.cover)) return work.cover;
+  return `${base}${work.cover.startsWith('/') ? '' : '/'}${work.cover}`;
+}
 
-fs.mkdirSync(outDir, { recursive: true });
-fs.mkdirSync(path.dirname(dataFile), { recursive: true });
-
-/** 取每个频道最新的一件，作为首页卡片里的小图 */
-const picks = ['images', 'videos', 'games'].map((kind) => works.find((w) => w.kind === kind));
-
-const copies = [];
-for (const work of picks) {
-  if (!work?.cover) continue;
+/** 本地模式：复制封面并按首页需要压到 900px，返回站内路径 */
+function localCover(work, publicDir) {
   const ext = path.extname(work.cover).toLowerCase();
   const from = path.join(publicDir, work.cover.replace(/^\//, ''));
-  if (!fs.existsSync(from)) continue;
+  if (!fs.existsSync(from)) return null;
+
   let name = `${work.kind}${ext}`;
   let to = path.join(outDir, name);
   fs.copyFileSync(from, to);
-  // 顺手压一下位图；webp 统一转成 jpg，首页不需要原尺寸
+
   if (/\.(png|jpe?g|webp)$/i.test(ext)) {
     try {
       if (ext === '.webp') {
@@ -50,22 +80,43 @@ for (const work of picks) {
         execFileSync('sips', ['-s', 'format', 'jpeg', '-Z', '900', to, '--out', jpg], { stdio: 'ignore' });
         fs.unlinkSync(to);
         name = `${work.kind}.jpg`;
-        to = jpg;
       } else {
         execFileSync('sips', ['-Z', '900', to], { stdio: 'ignore' });
       }
     } catch {}
   }
-  copies.push({ kind: work.kind, file: `/images/agentic-world/${name}`, title: work.title, url: work.url });
+
+  return `/images/agentic-world/${name}`;
+}
+
+const { index, base, publicDir } = await readIndex();
+if (!Array.isArray(index.works)) throw new Error('works.json 缺少 works 数组');
+
+const works = [...index.works].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+const presentKinds = [...new Set(works.map((w) => w.kind))];
+const kindOrder = [
+  ...KIND_ORDER.filter((kind) => presentKinds.includes(kind)),
+  ...presentKinds.filter((kind) => !KIND_ORDER.includes(kind)),
+];
+const kinds = Object.fromEntries(kindOrder.map((kind) => [kind, works.filter((w) => w.kind === kind).length]));
+
+fs.mkdirSync(outDir, { recursive: true });
+fs.mkdirSync(path.dirname(dataFile), { recursive: true });
+
+const covers = [];
+for (const kind of kindOrder) {
+  const work = works.find((w) => w.kind === kind && w.cover);
+  if (!work) continue;
+  const file = isRemote ? remoteCover(work, base) : localCover(work, publicDir);
+  if (!file) continue;
+  covers.push({ kind, file, title: work.title, url: work.url });
 }
 
 const summary = {
-  name: index.name,
-  updated: index.updated,
-  count: index.count,
-  kinds: Object.fromEntries(
-    ['images', 'videos', 'games'].map((kind) => [kind, works.filter((w) => w.kind === kind).length]),
-  ),
+  name: index.name ?? 'MY AGENTIC WORLD',
+  updated: index.updated ?? new Date().toISOString().slice(0, 10),
+  count: works.length,
+  kinds,
   latest: works.slice(0, 6).map((w) => ({
     kind: w.kind,
     slug: w.slug,
@@ -75,10 +126,10 @@ const summary = {
     tags: w.tags ?? [],
     url: w.url,
   })),
-  covers: copies,
+  covers,
 };
 
 fs.writeFileSync(dataFile, `${JSON.stringify(summary, null, 2)}\n`);
 console.log(`同步完成：${summary.count} 件作品，更新于 ${summary.updated}`);
-console.log(`封面：${copies.map((c) => c.file).join(', ') || '无'}`);
+console.log(`封面：${covers.map((c) => c.file).join(', ') || '无'}`);
 console.log(`数据：${path.relative(root, dataFile)}`);
