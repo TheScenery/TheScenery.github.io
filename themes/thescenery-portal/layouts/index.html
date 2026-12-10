@@ -189,7 +189,7 @@
     </div>
     <a class="text-link mono" href="{{ $agentic }}" target="_blank" rel="noopener noreferrer">进入世界 <span aria-hidden="true">↗</span></a>
   </div>
-  {{- $kindLabel := dict "images" "影像" "videos" "动态" "games" "游乐" -}}
+  {{- $kindLabel := dict "images" "影像" "videos" "动态" "games" "游乐" "tools" "工具" -}}
   <ul class="live-grid">
     {{ range $i, $w := $world.latest }}
     <li data-reveal style="--d:{{ mul $i 45 }}ms">
