@@ -1,0 +1,29 @@
+name: Disable legacy Pages build
+
+on:
+  push:
+    paths:
+      - .github/workflows/disable-legacy-pages.yml
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  disable:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disable pages-build-deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows" --jq '.workflows[] | select(.path == "dynamic/pages/pages-build-deployment") | .id')"
+          if [ -z "$id" ]; then
+            echo "Legacy Pages workflow not found."
+            exit 0
+          fi
+          echo "Disabling workflow $id"
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/${id}/disable"
+          echo "Done."
